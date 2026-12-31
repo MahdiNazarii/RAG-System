@@ -2,9 +2,9 @@ import chromadb
 
 class VectorDatabase:
     def __init__(self, database_path='./chroma_db', collection_name='wikipedia_articles'):
-        self.client = chromadb.persistentClient(path=database_path)
+        self.client = chromadb.PersistentClient(path=database_path)
 
-        # create or retrieve collection.
+        # create or retrieve collection
         self.collection = self.client.get_or_create_collection(
             name = collection_name,
             embedding_function = None,
@@ -72,7 +72,7 @@ class VectorDatabase:
                 )
 
 
-    def query_documents(self, query, n_results=5, where=None):
+    def query_documents(self, query_embedding, n_results=5, where=None):
         """
         Search for similar documents given a query.
         """
@@ -81,7 +81,7 @@ class VectorDatabase:
             return {}
 
         results = self.collection.query(
-            query_embeddings=[query],
+            query_embeddings=[query_embedding],
             n_results = min(n_results, self.collection.count()),
             where=where, 
             include = ["documents", "metadatas", "distances"]
@@ -89,13 +89,13 @@ class VectorDatabase:
 
         return results
 
-    def get_document(self, document_id):
+    def get_document(self, document_ids):
         """
-        Retrieve a document by its ID.
+        Retrieve documents by their IDs.
         """
 
         results = self.collection.get(
-            ids = [document_id]
+            ids = [document_ids]
         )
 
         return results
