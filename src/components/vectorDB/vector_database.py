@@ -1,7 +1,6 @@
 import chromadb
 
 class VectorDatabase:
-
     def __init__(self, database_path='./chroma_db', collection_name='wikipedia_articles'):
         self.client = chromadb.persistentClient(path=database_path)
 
