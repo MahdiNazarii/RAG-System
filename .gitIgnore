@@ -1,2 +1,4 @@
 # skipp pushing all files under data directory
 /data
+
+.DS_Store
